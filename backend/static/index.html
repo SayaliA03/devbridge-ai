@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevBridge AI — Cross-Lingual Engineering Intelligence</title>
+  <meta name="description" content="English-first AI & Data Science platform for Japan–Global IT teams: Keigo nuance extraction, Spec-to-PR consistency verification, cross-lingual semantic search, and ML sprint delay prediction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 0.95rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .dark .card {
+      background: #0f172a;
+      border-color: rgba(51, 65, 85, 0.8);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .input-ui {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.65rem;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.875rem;
+      background: #ffffff;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .dark .input-ui {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .input-ui:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.55rem 1.05rem;
+      border-radius: 0.65rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.65rem;
+      transition: background 0.15s ease;
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+    .dark .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+    .dark .btn-secondary:hover { background: #334155; }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #64748b;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: #0f172a; background: rgba(99, 102, 241, 0.08); }
+    .dark .tab-btn:hover { color: #f8fafc; }
+    .tab-btn.active {
+      color: #4f46e5;
+      background: #eef2ff;
+      font-weight: 600;
+    }
+    .dark .tab-btn.active {
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.2);
+    }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Top Sticky Nav -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25">
+          <i data-lucide="zap" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-base font-bold tracking-tight">DevBridge AI</span>
+            <span class="hidden rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700 sm:inline-block dark:bg-indigo-950 dark:text-indigo-300">2027 Edition</span>
+          </div>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Japan ↔ Global IT Engineering Intelligence</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="health-pill" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-950/50 dark:text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="health-text">Connecting...</span>
+        </span>
+        <a href="/docs" target="_blank" rel="noopener" class="btn-secondary hidden sm:inline-flex">
+          <i data-lucide="file-code-2" class="h-4 w-4"></i>
+          API Docs
+        </a>
+        <button id="print-btn" type="button" class="btn-secondary hidden md:inline-flex" onclick="window.print()">
+          <i data-lucide="printer" class="h-4 w-4"></i>
+          Export PDF
+        </button>
+        <button id="theme-toggle" type="button" class="btn-secondary !px-2.5" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="h-4 w-4 dark:hidden"></i>
+          <i data-lucide="sun" class="hidden h-4 w-4 dark:block"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="mx-auto max-w-7xl overflow-x-auto px-4 pb-2.5 sm:px-6">
+      <nav class="flex items-center gap-1" id="nav-tabs">
+        <button class="tab-btn active" data-tab="overview"><i data-lucide="layout-dashboard" class="h-4 w-4"></i>Overview</button>
+        <button class="tab-btn" data-tab="tickets"><i data-lucide="message-square-code" class="h-4 w-4"></i>Ticket Workbench</button>
+        <button class="tab-btn" data-tab="pr"><i data-lucide="git-pull-request" class="h-4 w-4"></i>Spec-to-PR Checker</button>
+        <button class="tab-btn" data-tab="risk"><i data-lucide="shield-alert" class="h-4 w-4"></i>Sprint Risk ML</button>
+        <button class="tab-btn" data-tab="search"><i data-lucide="search" class="h-4 w-4"></i>Semantic Search</button>
+        <button class="tab-btn" data-tab="glossary"><i data-lucide="book-open" class="h-4 w-4"></i>Glossary &amp; ML Eval</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <!-- Compact Hero Banner -->
+    <section class="no-print mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 p-6 text-white shadow-lg shadow-indigo-500/15">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm">
+            <i data-lucide="globe" class="h-3.5 w-3.5"></i>
+            Built for Tokyo ↔ Global Product &amp; SIer Engineering Teams
+          </div>
+          <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Bridge Japanese Specs &amp; Global Code With Explainable AI
+          </h1>
+          <p class="mt-1.5 text-sm text-indigo-100">
+            Uncover hidden urgency in polite Japanese (<em>Keigo</em>) tickets, verify GitHub Pull Requests against requirements, detect cross-lingual duplicates, and predict sprint delay risks using live scikit-learn models.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="switchTab('tickets')" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+            Try Keigo Analyzer
+          </button>
+          <button type="button" onclick="switchTab('pr')" class="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 backdrop-blur-sm transition hover:bg-white/25">
+            <i data-lucide="git-pull-request" class="h-4 w-4"></i>
+            Check a PR Diff
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Toast / Error Banner -->
+    <div id="global-alert" class="mb-4 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300"></div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="fade-in space-y-6">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="kpi-grid"></div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="card p-5 lg:col-span-2">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-semibold">Spec-to-PR Alignment vs Rework Trend</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">6-sprint progression after enabling DevBridge AI verification gates</p>
+            </div>
+            <i data-lucide="trending-up" class="h-4 w-4 text-emerald-500"></i>
+          </div>
+          <div class="h-64"><canvas id="chart-alignment"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-semibold">ML Delay Risk Distribution</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Active tickets by predicted risk tier</p>
+            </div>
+            <i data-lucide="alert-triangle" class="h-4 w-4 text-amber-500"></i>
+          </div>
+          <div class="h-64"><canvas id="chart-risk-dist"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-slate-800">
+            <h2 class="text-sm font-semibold">Recent Bilingual Tickets</h2>
+            <button onclick="switchTab('tickets')" class="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400">Open workbench →</button>
+          </div>
+          <div id="overview-tickets" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-slate-800">
+            <h2 class="text-sm font-semibold">Recent Spec-to-PR Checks</h2>
+            <button onclick="switchTab('pr')" class="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400">Verify PR →</button>
+          </div>
+          <div id="overview-prs" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TICKET WORKBENCH -->
+    <section id="tab-tickets" class="hidden fade-in">
+      <div class="grid gap-6 lg:grid-cols-5">
+        <div class="card p-5 lg:col-span-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-semibold">Analyze Japanese or English Ticket</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="loadTicketPreset('keigo')" class="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">Polite Keigo Blocker</button>
+              <button type="button" onclick="loadTicketPreset('security')" class="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-300">Security P0</button>
+              <button type="button" onclick="loadTicketPreset('en')" class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">English Spec</button>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Ticket Title</label>
+              <input id="t-title" class="input-ui" type="text" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Raw Message / Requirement (Japanese or English)</label>
+              <textarea id="t-raw" rows="4" class="input-ui resize-y"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+                Story Points:
+                <select id="t-points" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="5" selected>5</option>
+                  <option value="8">8</option>
+                  <option value="13">13</option>
+                </select>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+                <input id="t-question" type="checkbox" checked class="rounded border-slate-300 text-indigo-600" />
+                Unanswered stakeholder question
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="t-analyze-btn" type="button" onclick="analyzeTicket()" class="btn-primary">
+                <i data-lucide="sparkles" class="h-4 w-4"></i>
+                Extract Brief &amp; Nuance
+              </button>
+              <button id="t-save-btn" type="button" onclick="saveTicket()" class="btn-secondary">
+                <i data-lucide="plus" class="h-4 w-4"></i>
+                Save to Sprint Backlog
+              </button>
+            </div>
+          </div>
+
+          <div id="t-preview" class="mt-5 hidden space-y-4 rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-4 dark:border-indigo-900 dark:bg-indigo-950/30"></div>
+        </div>
+
+        <div class="space-y-4 lg:col-span-2">
+          <div class="card overflow-hidden">
+            <div class="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+              <h2 class="text-sm font-semibold">Active Sprint Backlog (<span id="backlog-count">0</span>)</h2>
+            </div>
+            <div id="backlog-list" class="max-h-[420px] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800"></div>
+          </div>
+          <div id="selected-ticket-card" class="card hidden p-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SPEC-TO-PR CHECKER -->
+    <section id="tab-pr" class="hidden fade-in space-y-6">
+      <div class="card p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div class="flex-1">
+            <label class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Optional: Import Live Public GitHub PR URL</label>
+            <input id="pr-url" type="url" class="input-ui" placeholder="https://github.com/fastapi/fastapi/pull/12345" />
+          </div>
+          <button id="pr-fetch-btn" type="button" onclick="fetchGitHubPR()" class="btn-secondary">
+            <i data-lucide="external-link" class="h-4 w-4"></i>
+            Fetch Diff from GitHub
+          </button>
+        </div>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-4">
+          <div>
+            <label class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Ticket Key</label>
+            <input id="pr-key" type="text" value="DB-101" class="input-ui font-mono" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Pull Request Title</label>
+            <input id="pr-title" type="text" value="feat(payments): enforce idempotency key on checkout API" class="input-ui" />
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-4 lg:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Acceptance Criteria / Spec (One requirement per line)</label>
+            <textarea id="pr-spec" rows="8" class="input-ui font-mono text-xs"></textarea>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Unified Git Diff</label>
+            <textarea id="pr-diff" rows="8" class="input-ui font-mono text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap justify-between gap-2">
+          <button type="button" onclick="loadSamplePR()" class="btn-secondary">Load Demo PR Sample</button>
+          <button id="pr-run-btn" type="button" onclick="runPRCheck()" class="btn-primary">
+            <i data-lucide="git-pull-request" class="h-4 w-4"></i>
+            Run Spec-to-PR Verification
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div id="pr-result-box" class="lg:col-span-2"></div>
+        <div class="card overflow-hidden">
+          <div class="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+            <h2 class="text-sm font-semibold">Verification History (<span id="pr-history-count">0</span>)</h2>
+          </div>
+          <div id="pr-history-list" class="max-h-[450px] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPRINT RISK ML -->
+    <section id="tab-risk" class="hidden fade-in">
+      <div class="grid gap-6 lg:grid-cols-5">
+        <div class="card p-5 lg:col-span-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sliders" class="h-4 w-4 text-indigo-600"></i>
+            <h2 class="text-base font-semibold">What-If Risk Simulator</h2>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Adjust ticket parameters to test risk reduction live.</p>
+
+          <div class="mt-4 space-y-3.5 text-xs">
+            <div>
+              <div class="mb-1 flex justify-between font-medium"><span>Story Points</span><span id="lbl-sp" class="font-mono">8</span></div>
+              <input id="sl-sp" type="range" min="1" max="13" value="8" class="w-full accent-indigo-600" oninput="document.getElementById('lbl-sp').textContent=this.value" />
+            </div>
+            <div>
+              <div class="mb-1 flex justify-between font-medium"><span>Service Dependencies</span><span id="lbl-dep" class="font-mono">4</span></div>
+              <input id="sl-dep" type="range" min="0" max="10" value="4" class="w-full accent-indigo-600" oninput="document.getElementById('lbl-dep').textContent=this.value" />
+            </div>
+            <div>
+              <div class="mb-1 flex justify-between font-medium"><span>Reviewer Load</span><span id="lbl-load" class="font-mono">85%</span></div>
+              <input id="sl-load" type="range" min="0.1" max="1" step="0.05" value="0.85" class="w-full accent-indigo-600" oninput="document.getElementById('lbl-load').textContent=Math.round(this.value*100)+'%'" />
+            </div>
+            <div>
+              <div class="mb-1 flex justify-between font-medium"><span>PR Churn (LOC)</span><span id="lbl-churn" class="font-mono">420</span></div>
+              <input id="sl-churn" type="range" min="20" max="1000" step="20" value="420" class="w-full accent-indigo-600" oninput="document.getElementById('lbl-churn').textContent=this.value" />
+            </div>
+            <div>
+              <div class="mb-1 flex justify-between font-medium"><span>Spec Revisions</span><span id="lbl-rev" class="font-mono">4</span></div>
+              <input id="sl-rev" type="range" min="0" max="8" value="4" class="w-full accent-indigo-600" oninput="document.getElementById('lbl-rev').textContent=this.value" />
+            </div>
+            <div>
+              <div class="mb-1 flex justify-between font-medium"><span>Spec Ambiguity Score</span><span id="lbl-amb" class="font-mono">64</span></div>
+              <input id="sl-amb" type="range" min="10" max="95" value="64" class="w-full accent-indigo-600" oninput="document.getElementById('lbl-amb').textContent=this.value" />
+            </div>
+            <label class="flex items-center gap-2 font-medium">
+              <input id="chk-q" type="checkbox" checked class="rounded border-slate-300 text-indigo-600" />
+              Open unanswered stakeholder question
+            </label>
+            <label class="flex items-center gap-2 font-medium">
+              <input id="chk-xl" type="checkbox" checked class="rounded border-slate-300 text-indigo-600" />
+              Cross-lingual JP ↔ EN ticket
+            </label>
+            <button type="button" onclick="simulateRisk()" class="btn-primary w-full">Simulate Updated Risk</button>
+          </div>
+        </div>
+
+        <div class="space-y-6 lg:col-span-3">
+          <div id="risk-output" class="card p-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Predicted Delay Probability · Model: <span id="risk-model-name" class="font-mono font-semibold text-slate-700 dark:text-slate-300">—</span></p>
+                <div class="mt-1 flex items-center gap-3">
+                  <span id="risk-prob" class="text-3xl font-extrabold">—</span>
+                  <span id="risk-badge"></span>
+                </div>
+              </div>
+              <i data-lucide="shield-alert" class="h-8 w-8 text-indigo-500/80"></i>
+            </div>
+            <div class="mt-4 h-56"><canvas id="chart-risk-impact"></canvas></div>
+            <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-700 dark:bg-slate-800/60">
+              <p class="text-xs font-semibold">Recommended Mitigations</p>
+              <ul id="risk-recs" class="mt-1.5 space-y-1 text-xs text-slate-600 dark:text-slate-300"></ul>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden">
+            <div class="border-b border-slate-100 px-5 py-3 dark:border-slate-800">
+              <h2 class="text-sm font-semibold">Active Sprint Risk Ranking (Click any row to simulate)</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+                  <tr>
+                    <th class="px-4 py-2.5">Ticket</th>
+                    <th class="px-4 py-2.5">Lang</th>
+                    <th class="px-4 py-2.5">Pts</th>
+                    <th class="px-4 py-2.5">Load</th>
+                    <th class="px-4 py-2.5">Delay Prob</th>
+                    <th class="px-4 py-2.5">Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="risk-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SEMANTIC SEARCH -->
+    <section id="tab-search" class="hidden fade-in space-y-5">
+      <div class="card p-5">
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="absolute left-3 top-2.5 h-4 w-4 text-slate-400"></i>
+            <input id="s-query" type="text" value="checkout double charge race condition" onkeydown="if(event.key==='Enter') runSearch()" class="input-ui !pl-9" placeholder="Search in English or Japanese across tickets, PRs & glossary..." />
+          </div>
+          <select id="s-filter" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
+            <option value="all">All Languages</option>
+            <option value="jp">Japanese Sources Only</option>
+            <option value="en">English Sources Only</option>
+          </select>
+          <button type="button" onclick="runSearch()" class="btn-primary">
+            <i data-lucide="sparkles" class="h-4 w-4"></i>
+            Search
+          </button>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-500">Quick queries:</span>
+          <button onclick="quickSearch('checkout double charge race condition')" class="rounded-full border border-slate-200 px-2.5 py-1 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700">checkout double charge</button>
+          <button onclick="quickSearch('CSV export permission security')" class="rounded-full border border-slate-200 px-2.5 py-1 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700">CSV permission security</button>
+          <button onclick="quickSearch('invoice latency Redis cache')" class="rounded-full border border-slate-200 px-2.5 py-1 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700">invoice Redis cache</button>
+          <button onclick="quickSearch('audit log encryption compliance')" class="rounded-full border border-slate-200 px-2.5 py-1 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700">audit log encryption</button>
+        </div>
+      </div>
+      <div id="search-meta" class="text-xs text-slate-500"></div>
+      <div id="search-results" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 6: GLOSSARY & ML EVAL -->
+    <section id="tab-glossary" class="hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900">
+          <button id="subtab-btn-glossary" onclick="switchGlossarySub('glossary')" class="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white">JP ↔ EN Glossary</button>
+          <button id="subtab-btn-eval" onclick="switchGlossarySub('eval')" class="rounded-lg px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">ML Model Evaluation</button>
+        </div>
+        <button id="retrain-btn" onclick="retrainModels()" class="btn-secondary hidden">
+          <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+          Retrain Models
+        </button>
+      </div>
+
+      <div id="subtab-glossary" class="space-y-5">
+        <form onsubmit="addGlossary(event)" class="card p-5">
+          <h2 class="text-sm font-semibold">Add Company-Specific JP ↔ EN IT Term</h2>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <input id="g-jp" required placeholder="JP term (e.g., 障害)" class="input-ui" />
+            <input id="g-reading" placeholder="Reading (shougai)" class="input-ui" />
+            <input id="g-en" required placeholder="English (outage)" class="input-ui" />
+            <select id="g-cat" class="input-ui">
+              <option>Engineering</option><option>Backend</option><option>Security</option><option>SRE</option><option>DevOps</option><option>FinTech</option><option>QA</option><option>Product</option>
+            </select>
+            <button type="submit" class="btn-primary"><i data-lucide="plus" class="h-4 w-4"></i>Add Term</button>
+          </div>
+          <input id="g-note" placeholder="Optional engineering context note..." class="input-ui mt-3" />
+        </form>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+                <tr>
+                  <th class="px-4 py-3">Japanese</th>
+                  <th class="px-4 py-3">Reading</th>
+                  <th class="px-4 py-3">English Term</th>
+                  <th class="px-4 py-3">Category</th>
+                  <th class="px-4 py-3">Context Note</th>
+                  <th class="px-4 py-3 text-right">Delete</th>
+                </tr>
+              </thead>
+              <tbody id="glossary-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="subtab-eval" class="hidden space-y-6">
+        <div id="eval-summary" class="text-sm text-slate-600 dark:text-slate-300"></div>
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="card overflow-hidden">
+            <div class="border-b border-slate-100 px-5 py-3 dark:border-slate-800">
+              <h2 class="text-sm font-semibold">Sprint Delay Model Comparison</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+                  <tr>
+                    <th class="px-4 py-2.5">Model</th>
+                    <th class="px-4 py-2.5">ROC-AUC</th>
+                    <th class="px-4 py-2.5">F1</th>
+                    <th class="px-4 py-2.5">Precision</th>
+                    <th class="px-4 py-2.5">Recall</th>
+                  </tr>
+                </thead>
+                <tbody id="eval-model-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card p-5">
+            <h2 class="text-sm font-semibold">Cross-Lingual Retrieval Benchmark (Baseline vs Hybrid)</h2>
+            <p class="mt-0.5 text-xs text-slate-500">EN-only keyword search vs DevBridge glossary-bridged retrieval</p>
+            <div class="mt-3 h-52"><canvas id="chart-retrieval"></canvas></div>
+          </div>
+        </div>
+        <div class="card p-5">
+          <h2 class="text-sm font-semibold">Global Feature Importances</h2>
+          <div class="mt-3 h-64"><canvas id="chart-feature-imp"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print mt-10 border-t border-slate-200 py-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+    DevBridge AI · Open-Source Cross-Lingual Engineering Intelligence Platform · FastAPI + scikit-learn + Chart.js
+  </footer>
+
+  <script>
+    const SAMPLE_TICKETS = {
+      keigo: {
+        title: 'Payment retry race condition before Friday release',
+        raw: '決済画面で二重送信が発生する可能性があるため、少し対応が難しいかもしれませんが今週中のリリース前に修正をご検討いただけますと幸いです。検証環境でリトライ時の排他制御とログ出力を必ず確認してください。',
+      },
+      security: {
+        title: 'Admin CSV export RBAC bypass in production',
+        raw: '本番環境の管理画面CSVエクスポートにて、一般ユーザーでも権限チェックを回避できる不具合が見つかりました。セキュリティ上の重大なリスクのため、早急にご確認の上、本日中に切り戻しまたは修正パッチをご対応ください。',
+      },
+      en: {
+        title: 'Add timeout & circuit breaker to carrier API',
+        raw: 'External carrier API causes cascading timeout errors during peak traffic hours.\nAcceptance criteria:\n- Set 3-second HTTP timeout with exponential backoff retry logic\n- Add circuit breaker fallback and monitoring alerts\n- Write unit tests covering timeout and HTTP 503 responses',
+      },
+    };
+
+    const SAMPLE_SPEC = `- Enforce idempotency key header with concurrency lock on checkout endpoint
+- Return cached payment settlement response on duplicate submission
+- Emit structured audit logging when duplicate request is blocked
+- Add retry logic timeout handling and staging integration tests`;
+
+    const SAMPLE_DIFF = `diff --git a/src/payments/checkout.py b/src/payments/checkout.py
+--- a/src/payments/checkout.py
++++ b/src/payments/checkout.py
+@@ -18,6 +18,16 @@ def process_checkout(request, db, redis_client):
++    idempotency_key = request.headers.get("Idempotency-Key")
++    if not idempotency_key:
++        raise HTTPException(status_code=400, detail="Missing Idempotency-Key")
++    lock_key = f"checkout:lock:{idempotency_key}"
++    acquired = redis_client.set(lock_key, "1", nx=True, ex=30)
++    if not acquired:
++        cached = redis_client.get(f"checkout:resp:{idempotency_key}")
++        if cached:
++            return JSONResponse(status_code=200, content=json.loads(cached))
++        raise HTTPException(status_code=409, detail="Duplicate submission")
+diff --git a/src/payments/promo.py b/src/payments/promo.py
+--- a/src/payments/promo.py
++++ b/src/payments/promo.py
++    # Unrelated tweak to holiday promo banner discount
++    if code == "WINTER26":
++        return amount * 0.90`;
+
+    let charts = {};
+    let cachedTickets = [];
+    let cachedRiskTickets = [];
+    let cachedPRs = [];
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function badge(label, tone) {
+      const t = tone || label;
+      const styles = {
+        Critical: 'bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-950/60 dark:text-rose-300',
+        High: 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-950/60 dark:text-amber-300',
+        Medium: 'bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-950/60 dark:text-sky-300',
+        Low: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-950/60 dark:text-emerald-300',
+        Covered: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-950/60 dark:text-emerald-300',
+        Partial: 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-950/60 dark:text-amber-300',
+        Missing: 'bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-950/60 dark:text-rose-300',
+        Aligned: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-950/60 dark:text-emerald-300',
+        'Needs Review': 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-950/60 dark:text-amber-300',
+        'Blocking Gaps': 'bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-950/60 dark:text-rose-300',
+        jp: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-950/60 dark:text-indigo-300',
+        en: 'bg-slate-100 text-slate-700 ring-slate-500/20 dark:bg-slate-800 dark:text-slate-300',
+      };
+      const cls = styles[t] || 'bg-slate-100 text-slate-700 ring-slate-500/20';
+      return `<span class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${cls}">${esc(label)}</span>`;
+    }
+
+    function showAlert(msg) {
+      const el = document.getElementById('global-alert');
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function apiFetch(path, options) {
+      const res = await fetch(path, {
+        ...options,
+        headers: { 'Content-Type': 'application/json', ...(options?.headers || {}) },
+      });
+      if (!res.ok) {
+        let msg = `Request failed (${res.status})`;
+        try {
+          const d = await res.json();
+          if (d?.detail) msg = d.detail;
+        } catch {}
+        throw new Error(msg);
+      }
+      return res.json();
+    }
+
+    function destroyChart(id) {
+      if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${name}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === name);
+      });
+      showAlert('');
+      if (name === 'overview') loadOverview();
+      if (name === 'tickets') loadTickets();
+      if (name === 'pr') loadPRs();
+      if (name === 'risk') loadRiskTickets();
+      if (name === 'glossary') { loadGlossary(); loadEvaluation(); }
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('devbridge-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    if (localStorage.getItem('devbridge-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    async function checkHealth() {
+      try {
+        const h = await apiFetch('/api/health');
+        document.getElementById('health-text').textContent = `Live · ${h.llm_mode}`;
+      } catch {
+        document.getElementById('health-text').textContent = 'API Offline';
+      }
+    }
+
+    async function loadOverview() {
+      try {
+        const d = await apiFetch('/api/overview');
+        document.getElementById('kpi-grid').innerHTML = [
+          ['Sprint Health Score', `${d.sprint_health_score}/100`, `ML ROC-AUC: ${d.top_model_auc.toFixed(3)}`, 'activity', 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-300'],
+          ['Avg Spec-to-PR Match', `${d.avg_alignment_score}%`, `${d.pr_checks_count} verified pull request(s)`, 'git-pull-request', 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300'],
+          ['High / Critical Risk', `${d.high_risk_tickets} / ${d.total_tickets}`, `${d.jp_tickets_count} JP · ${d.en_tickets_count} EN tickets`, 'shield-alert', 'bg-rose-50 text-rose-600 dark:bg-rose-950 dark:text-rose-300'],
+          ['IT Glossary Terms', `${d.glossary_terms_count}`, `Avg ambiguity: ${d.avg_ambiguity_score}/100`, 'book-open', 'bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-300'],
+        ].map(([title, val, sub, icon, cls]) => `
+          <div class="card p-5">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">${esc(title)}</p>
+                <p class="mt-2 text-2xl font-extrabold tracking-tight">${esc(val)}</p>
+              </div>
+              <div class="rounded-xl p-2.5 ${cls}"><i data-lucide="${icon}" class="h-5 w-5"></i></div>
+            </div>
+            <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">${esc(sub)}</p>
+          </div>
+        `).join('');
+
+        destroyChart('align');
+        charts.align = new Chart(document.getElementById('chart-alignment'), {
+          type: 'line',
+          data: {
+            labels: d.alignment_trend.map(x => x.sprint),
+            datasets: [
+              { label: 'Alignment %', data: d.alignment_trend.map(x => x.alignment), borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,0.14)', fill: true, tension: 0.35, borderWidth: 2.5 },
+              { label: 'Rework Rate %', data: d.alignment_trend.map(x => x.reworkRate), borderColor: '#e11d48', backgroundColor: 'rgba(225,29,72,0.10)', fill: true, tension: 0.35, borderWidth: 2.5 },
+            ],
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } },
+        });
+
+        destroyChart('riskDist');
+        const colorMap = { Critical: '#e11d48', High: '#f59e0b', Medium: '#0284c7', Low: '#10b981' };
+        charts.riskDist = new Chart(document.getElementById('chart-risk-dist'), {
+          type: 'bar',
+          data: {
+            labels: d.risk_distribution.map(x => x.name),
+            datasets: [{ label: 'Tickets', data: d.risk_distribution.map(x => x.value), backgroundColor: d.risk_distribution.map(x => colorMap[x.name] || '#6366f1'), borderRadius: 8 }],
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } },
+        });
+
+        document.getElementById('overview-tickets').innerHTML = d.recent_tickets.map(t => `
+          <div class="flex items-center justify-between gap-3 px-5 py-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${esc(t.ticket_key)}</span>
+                ${badge(t.source_lang.toUpperCase(), t.source_lang)}
+                ${badge(t.implied_urgency)}
+              </div>
+              <p class="mt-1 truncate text-sm font-medium">${esc(t.title)}</p>
+            </div>
+            <div class="shrink-0 text-right">
+              ${badge(t.risk_level + ' Risk', t.risk_level)}
+              <p class="mt-1 text-[11px] text-slate-500">${Math.round(t.delay_probability * 100)}% delay prob</p>
+            </div>
+          </div>
+        `).join('');
+
+        document.getElementById('overview-prs').innerHTML = d.recent_pr_checks.map(p => `
+          <div class="flex items-center justify-between gap-3 px-5 py-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${esc(p.ticket_key)}</span>
+                <span class="truncate text-xs text-slate-400">${esc(p.repo_name)}</span>
+              </div>
+              <p class="mt-1 truncate text-sm font-medium">${esc(p.pr_title)}</p>
+            </div>
+            <div class="shrink-0 text-right">
+              <p class="text-sm font-bold">${p.match_score}%</p>
+              ${badge(p.verdict)}
+            </div>
+          </div>
+        `).join('');
+
+        lucide.createIcons();
+      } catch (e) { showAlert(e.message); }
+    }
+
+    function loadTicketPreset(kind) {
+      const p = SAMPLE_TICKETS[kind];
+      document.getElementById('t-title').value = p.title;
+      document.getElementById('t-raw').value = p.raw;
+    }
+
+    async function loadTickets() {
+      try {
+        cachedTickets = await apiFetch('/api/tickets');
+        document.getElementById('backlog-count').textContent = cachedTickets.length;
+        document.getElementById('backlog-list').innerHTML = cachedTickets.map((t, i) => `
+          <button type="button" onclick="selectTicket(${i})" class="w-full px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${esc(t.ticket_key)}</span>
+                ${badge(t.source_lang.toUpperCase(), t.source_lang)}
+              </div>
+              ${badge(t.implied_urgency)}
+            </div>
+            <p class="mt-1 truncate text-sm font-medium">${esc(t.title)}</p>
+          </button>
+        `).join('');
+        if (cachedTickets.length > 0) selectTicket(0);
+      } catch (e) { showAlert(e.message); }
+    }
+
+    function selectTicket(idx) {
+      const t = cachedTickets[idx];
+      if (!t) return;
+      const box = document.getElementById('selected-ticket-card');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${esc(t.ticket_key)} · ${esc(t.team)}</span>
+          ${badge(t.risk_level + ' Risk', t.risk_level)}
+        </div>
+        <h3 class="mt-1.5 text-sm font-semibold">${esc(t.title)}</h3>
+        <p class="mt-2 rounded-lg bg-slate-50 p-2.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">${esc(t.raw_text)}</p>
+        <p class="mt-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">English Engineering Brief</p>
+        <p class="mt-0.5 text-xs text-slate-700 dark:text-slate-300">${esc(t.english_summary)}</p>
+        ${t.duplicates.length ? `
+          <div class="mt-3 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+            <p class="text-[11px] font-semibold text-slate-500">Related / Duplicate Tickets</p>
+            ${t.duplicates.map(d => `<p class="mt-1 text-xs"><span class="font-mono font-semibold text-indigo-600">${esc(d.ticket_key)}</span> (${Math.round(d.similarity * 100)}%) — ${esc(d.title)}</p>`).join('')}
+          </div>` : ''}
+      `;
+    }
+
+    async function analyzeTicket() {
+      const btn = document.getElementById('t-analyze-btn');
+      btn.disabled = true;
+      showAlert('');
+      try {
+        const res = await apiFetch('/api/tickets/analyze', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: document.getElementById('t-title').value.trim() || 'Client Request',
+            raw_text: document.getElementById('t-raw').value.trim(),
+            duplicate_threshold: 0.22,
+          }),
+        });
+        const box = document.getElementById('t-preview');
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${badge(res.source_lang.toUpperCase(), res.source_lang)}
+              ${badge(`${res.implied_urgency} Urgency (${res.urgency_score}/100)`, res.implied_urgency)}
+              <span class="rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">Ambiguity: ${res.ambiguity_score}/100</span>
+            </div>
+            <span class="font-mono text-[11px] text-slate-500">${esc(res.analysis_mode)}</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">English Engineering Brief</p>
+            <p class="mt-1 text-sm">${esc(res.english_summary)}</p>
+          </div>
+          ${res.keigo_signals.length ? `
+            <div class="rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/50">
+              <p class="text-xs font-semibold text-amber-800 dark:text-amber-300">Keigo / Indirect Nuance Detected</p>
+              <ul class="mt-1 space-y-1 text-xs text-amber-900 dark:text-amber-200">${res.keigo_signals.map(s => `<li>• ${esc(s)}</li>`).join('')}</ul>
+            </div>` : ''}
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Extracted Acceptance Criteria</p>
+            <ul class="mt-1 space-y-1 text-xs">${res.acceptance_criteria.map(c => `<li>✅ ${esc(c)}</li>`).join('')}</ul>
+          </div>
+          ${res.matched_glossary.length ? `
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Matched JP ↔ EN Technical Terms</p>
+              <div class="mt-1.5 flex flex-wrap gap-1.5">${res.matched_glossary.map(g => `<span class="rounded-md bg-white px-2.5 py-1 text-xs ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700"><strong class="text-indigo-600 dark:text-indigo-400">${esc(g.jp_term)}</strong> → ${esc(g.en_term)}</span>`).join('')}</div>
+            </div>` : ''}
+          <div class="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+            <p class="text-xs font-semibold">Recommended Next Action</p>
+            <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">${esc(res.action_recommendation)}</p>
+          </div>
+          ${res.duplicates.length ? `
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Cross-Lingual Duplicate Candidates</p>
+              <div class="mt-1.5 space-y-1.5">${res.duplicates.map(d => `
+                <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+                  <span><strong class="font-mono text-indigo-600">${esc(d.ticket_key)}</strong> ${esc(d.title)}</span>
+                  <span class="rounded bg-indigo-50 px-2 py-0.5 font-mono font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${Math.round(d.similarity * 100)}%</span>
+                </div>`).join('')}
+              </div>
+            </div>` : ''}
+        `;
+      } catch (e) { showAlert(e.message); }
+      finally { btn.disabled = false; }
+    }
+
+    async function saveTicket() {
+      const btn = document.getElementById('t-save-btn');
+      btn.disabled = true;
+      showAlert('');
+      try {
+        const sp = Number(document.getElementById('t-points').value);
+        await apiFetch('/api/tickets', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: document.getElementById('t-title').value.trim(),
+            raw_text: document.getElementById('t-raw').value.trim(),
+            story_points: sp,
+            dependency_count: 2,
+            reviewer_load: 0.65,
+            pr_churn_lines: sp * 55,
+            spec_revisions: 2,
+            cross_team_handoffs: 3,
+            has_unanswered_question: document.getElementById('t-question').checked,
+          }),
+        });
+        await loadTickets();
+      } catch (e) { showAlert(e.message); }
+      finally { btn.disabled = false; }
+    }
+
+    function loadSamplePR() {
+      document.getElementById('pr-key').value = 'DB-101';
+      document.getElementById('pr-title').value = 'feat(payments): enforce idempotency key on checkout API';
+      document.getElementById('pr-spec').value = SAMPLE_SPEC;
+      document.getElementById('pr-diff').value = SAMPLE_DIFF;
+    }
+
+    async function fetchGitHubPR() {
+      const url = document.getElementById('pr-url').value.trim();
+      if (!url) return;
+      const btn = document.getElementById('pr-fetch-btn');
+      btn.disabled = true;
+      showAlert('');
+      try {
+        const pr = await apiFetch('/api/pr-checks/fetch-github', { method: 'POST', body: JSON.stringify({ pr_url: url }) });
+        document.getElementById('pr-title').value = pr.pr_title;
+        document.getElementById('pr-diff').value = pr.diff_text;
+        if (pr.body && pr.body.length > 20) document.getElementById('pr-spec').value = pr.body.slice(0, 1200);
+      } catch (e) { showAlert(e.message); }
+      finally { btn.disabled = false; }
+    }
+
+    async function loadPRs() {
+      try {
+        cachedPRs = await apiFetch('/api/pr-checks');
+        document.getElementById('pr-history-count').textContent = cachedPRs.length;
+        document.getElementById('pr-history-list').innerHTML = cachedPRs.map((p, i) => `
+          <button type="button" onclick="renderPRResult(cachedPRs[${i}])" class="w-full px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${esc(p.ticket_key)}</span>
+              <span class="text-sm font-bold">${p.match_score}%</span>
+            </div>
+            <p class="mt-1 truncate text-xs font-medium">${esc(p.pr_title)}</p>
+            <div class="mt-1.5">${badge(p.verdict)}</div>
+          </button>
+        `).join('');
+        if (cachedPRs.length) renderPRResult(cachedPRs[0]);
+      } catch (e) { showAlert(e.message); }
+    }
+
+    function renderPRResult(r) {
+      document.getElementById('pr-result-box').innerHTML = `
+        <div class="card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${esc(r.ticket_key)}</span>
+                ${badge(r.verdict)}
+              </div>
+              <h2 class="mt-1 text-base font-semibold">${esc(r.pr_title)}</h2>
+              <p class="mt-0.5 text-xs text-slate-500">${esc(r.summary)}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-3xl font-extrabold">${r.match_score}%</p>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Match Score</p>
+            </div>
+          </div>
+          <div class="mt-4 space-y-2.5">
+            ${r.requirement_results.map(req => `
+              <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700 dark:bg-slate-800/50">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-sm font-medium">${esc(req.requirement)}</p>
+                    <p class="mt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">${esc(req.evidence)}</p>
+                  </div>
+                  ${badge(req.status)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          ${r.unrequested_changes.length ? `
+            <div class="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/50">
+              <p class="text-xs font-semibold text-amber-800 dark:text-amber-300">Out-of-Scope / Unrequested Changes Flagged</p>
+              <ul class="mt-1 space-y-1 text-xs text-amber-900 dark:text-amber-200">${r.unrequested_changes.map(u => `<li>• ${esc(u)}</li>`).join('')}</ul>
+            </div>` : ''}
+        </div>
+      `;
+    }
+
+    async function runPRCheck() {
+      const btn = document.getElementById('pr-run-btn');
+      btn.disabled = true;
+      showAlert('');
+      try {
+        const res = await apiFetch('/api/pr-checks/analyze', {
+          method: 'POST',
+          body: JSON.stringify({
+            ticket_key: document.getElementById('pr-key').value.trim() || 'DB-CUSTOM',
+            pr_title: document.getElementById('pr-title').value.trim(),
+            pr_url: document.getElementById('pr-url').value.trim(),
+            spec_text: document.getElementById('pr-spec').value,
+            diff_text: document.getElementById('pr-diff').value,
+            save_record: true,
+          }),
+        });
+        renderPRResult(res);
+        await loadPRs();
+      } catch (e) { showAlert(e.message); }
+      finally { btn.disabled = false; }
+    }
+
+    async function loadRiskTickets() {
+      try {
+        cachedRiskTickets = await apiFetch('/api/risk/tickets');
+        document.getElementById('risk-table-body').innerHTML = cachedRiskTickets.map((t, i) => `
+          <tr onclick="loadRiskRow(${i})" class="cursor-pointer transition hover:bg-indigo-50/60 dark:hover:bg-slate-800/70">
+            <td class="px-4 py-2.5"><span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${esc(t.ticket_key)}</span><p class="max-w-[200px] truncate text-slate-600 dark:text-slate-300">${esc(t.title)}</p></td>
+            <td class="px-4 py-2.5">${badge(t.source_lang.toUpperCase(), t.source_lang)}</td>
+            <td class="px-4 py-2.5 font-mono">${t.story_points}</td>
+            <td class="px-4 py-2.5 font-mono">${Math.round(t.reviewer_load * 100)}%</td>
+            <td class="px-4 py-2.5 font-mono font-bold">${Math.round(t.delay_probability * 100)}%</td>
+            <td class="px-4 py-2.5">${badge(t.risk_level)}</td>
+          </tr>
+        `).join('');
+        if (cachedRiskTickets.length) loadRiskRow(0);
+      } catch (e) { showAlert(e.message); }
+    }
+
+    function loadRiskRow(i) {
+      const t = cachedRiskTickets[i];
+      if (!t) return;
+      document.getElementById('sl-sp').value = t.story_points; document.getElementById('lbl-sp').textContent = t.story_points;
+      document.getElementById('sl-dep').value = t.dependency_count; document.getElementById('lbl-dep').textContent = t.dependency_count;
+      document.getElementById('sl-load').value = t.reviewer_load; document.getElementById('lbl-load').textContent = Math.round(t.reviewer_load * 100) + '%';
+      document.getElementById('sl-churn').value = t.pr_churn_lines; document.getElementById('lbl-churn').textContent = t.pr_churn_lines;
+      document.getElementById('sl-rev').value = t.spec_revisions; document.getElementById('lbl-rev').textContent = t.spec_revisions;
+      document.getElementById('sl-amb').value = t.ambiguity_score; document.getElementById('lbl-amb').textContent = t.ambiguity_score;
+      document.getElementById('chk-q').checked = Boolean(t.has_unanswered_question);
+      document.getElementById('chk-xl').checked = t.source_lang === 'jp';
+      renderRiskOutput(t);
+    }
+
+    async function simulateRisk() {
+      showAlert('');
+      try {
+        const res = await apiFetch('/api/risk/predict', {
+          method: 'POST',
+          body: JSON.stringify({
+            story_points: Number(document.getElementById('sl-sp').value),
+            dependency_count: Number(document.getElementById('sl-dep').value),
+            reviewer_load: Number(document.getElementById('sl-load').value),
+            pr_churn_lines: Number(document.getElementById('sl-churn').value),
+            spec_revisions: Number(document.getElementById('sl-rev').value),
+            cross_team_handoffs: 3,
+            ambiguity_score: Number(document.getElementById('sl-amb').value),
+            has_unanswered_question: document.getElementById('chk-q').checked,
+            is_cross_lingual: document.getElementById('chk-xl').checked,
+          }),
+        });
+        renderRiskOutput(res);
+      } catch (e) { showAlert(e.message); }
+    }
+
+    function renderRiskOutput(r) {
+      document.getElementById('risk-model-name').textContent = r.model_name;
+      document.getElementById('risk-prob').textContent = `${(r.delay_probability * 100).toFixed(1)}%`;
+      document.getElementById('risk-badge').innerHTML = badge(`${r.risk_level} Risk`, r.risk_level);
+      document.getElementById('risk-recs').innerHTML = r.recommendations.map(rec => `<li>✅ ${esc(rec)}</li>`).join('');
+      destroyChart('riskImpact');
+      charts.riskImpact = new Chart(document.getElementById('chart-risk-impact'), {
+        type: 'bar',
+        data: {
+          labels: r.contributions.map(c => c.label),
+          datasets: [{
+            label: 'Impact (percentage points)',
+            data: r.contributions.map(c => Number((c.impact * 100).toFixed(1))),
+            backgroundColor: r.contributions.map(c => c.impact >= 0 ? '#e11d48' : '#10b981'),
+            borderRadius: 6,
+          }],
+        },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+      });
+    }
+
+    function quickSearch(q) {
+      document.getElementById('s-query').value = q;
+      runSearch();
+    }
+
+    async function runSearch() {
+      const query = document.getElementById('s-query').value.trim();
+      if (!query) return;
+      showAlert('');
+      try {
+        const res = await apiFetch('/api/search', {
+          method: 'POST',
+          body: JSON.stringify({ query, top_k: 8, source_filter: document.getElementById('s-filter').value }),
+        });
+        document.getElementById('search-meta').innerHTML = `Found <strong>${res.results.length}</strong> match(es) across <strong>${res.total_indexed}</strong> artifacts. ${res.expanded_terms.length ? 'Cross-lingual terms: ' + res.expanded_terms.slice(0, 6).map(t => `<span class="rounded bg-indigo-50 px-2 py-0.5 font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${esc(t)}</span>`).join(' ') : ''}`;
+        document.getElementById('search-results').innerHTML = res.results.length ? res.results.map(item => `
+          <div class="card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase dark:bg-slate-800">${esc(item.doc_type)}</span>
+                <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">${esc(item.ref_id)}</span>
+                ${badge(item.source_lang.toUpperCase(), item.source_lang)}
+              </div>
+              <span class="rounded bg-emerald-50 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">${(item.score * 100).toFixed(1)}% match</span>
+            </div>
+            <h3 class="mt-2 text-sm font-semibold">${esc(item.title)}</h3>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">${esc(item.snippet)}</p>
+          </div>
+        `).join('') : '<div class="card p-8 text-center text-sm text-slate-500">No matches found.</div>';
+      } catch (e) { showAlert(e.message); }
+    }
+
+    function switchGlossarySub(sub) {
+      const isG = sub === 'glossary';
+      document.getElementById('subtab-glossary').classList.toggle('hidden', !isG);
+      document.getElementById('subtab-eval').classList.toggle('hidden', isG);
+      document.getElementById('retrain-btn').classList.toggle('hidden', isG);
+      document.getElementById('subtab-btn-glossary').className = isG ? 'rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white' : 'rounded-lg px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300';
+      document.getElementById('subtab-btn-eval').className = !isG ? 'rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white' : 'rounded-lg px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300';
+      if (!isG) loadEvaluation();
+    }
+
+    async function loadGlossary() {
+      try {
+        const rows = await apiFetch('/api/glossary');
+        document.getElementById('glossary-body').innerHTML = rows.map(g => `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+            <td class="px-4 py-2.5 font-semibold text-indigo-700 dark:text-indigo-400">${esc(g.jp_term)}</td>
+            <td class="px-4 py-2.5 text-slate-500">${esc(g.reading)}</td>
+            <td class="px-4 py-2.5 font-medium">${esc(g.en_term)}</td>
+            <td class="px-4 py-2.5"><span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] dark:bg-slate-800">${esc(g.category)}</span></td>
+            <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">${esc(g.context_note)}</td>
+            <td class="px-4 py-2.5 text-right"><button onclick="deleteGlossary(${g.id})" class="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600">✕</button></td>
+          </tr>
+        `).join('');
+      } catch (e) { showAlert(e.message); }
+    }
+
+    async function addGlossary(e) {
+      e.preventDefault();
+      showAlert('');
+      try {
+        await apiFetch('/api/glossary', {
+          method: 'POST',
+          body: JSON.stringify({
+            jp_term: document.getElementById('g-jp').value.trim(),
+            reading: document.getElementById('g-reading').value.trim(),
+            en_term: document.getElementById('g-en').value.trim(),
+            category: document.getElementById('g-cat').value,
+            context_note: document.getElementById('g-note').value.trim(),
+          }),
+        });
+        document.getElementById('g-jp').value = '';
+        document.getElementById('g-reading').value = '';
+        document.getElementById('g-en').value = '';
+        document.getElementById('g-note').value = '';
+        await loadGlossary();
+      } catch (err) { showAlert(err.message); }
+    }
+
+    async function deleteGlossary(id) {
+      try {
+        await apiFetch(`/api/glossary/${id}`, { method: 'DELETE' });
+        await loadGlossary();
+      } catch (e) { showAlert(e.message); }
+    }
+
+    async function loadEvaluation() {
+      try {
+        const ev = await apiFetch('/api/evaluation');
+        const m = ev.ml_risk_model;
+        const r = ev.cross_lingual_retrieval;
+        document.getElementById('eval-summary').innerHTML = `Dataset: <strong>${m.dataset_size}</strong> historical sprint tickets (${m.train_size} train / ${m.test_size} test) · Winning model: <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${esc(m.best_model)}</span> (ROC-AUC <strong>${m.best_roc_auc.toFixed(3)}</strong>)`;
+        document.getElementById('eval-model-body').innerHTML = m.model_comparison.map(row => `
+          <tr>
+            <td class="px-4 py-3 font-medium">${esc(row.model_name)}</td>
+            <td class="px-4 py-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${row.roc_auc.toFixed(3)}</td>
+            <td class="px-4 py-3 font-mono">${row.f1_score.toFixed(3)}</td>
+            <td class="px-4 py-3 font-mono">${row.precision.toFixed(3)}</td>
+            <td class="px-4 py-3 font-mono">${row.recall.toFixed(3)}</td>
+          </tr>
+        `).join('');
+
+        destroyChart('retrieval');
+        charts.retrieval = new Chart(document.getElementById('chart-retrieval'), {
+          type: 'bar',
+          data: {
+            labels: ['Recall@3', 'MRR'],
+            datasets: [
+              { label: 'Keyword Baseline', data: [r.baseline_recall_at_3, r.baseline_mrr], backgroundColor: '#94a3b8', borderRadius: 6 },
+              { label: 'DevBridge Hybrid', data: [r.hybrid_recall_at_3, r.hybrid_mrr], backgroundColor: '#4f46e5', borderRadius: 6 },
+            ],
+          },
+          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 1 } } },
+        });
+
+        destroyChart('featImp');
+        charts.featImp = new Chart(document.getElementById('chart-feature-imp'), {
+          type: 'bar',
+          data: {
+            labels: m.feature_importances.map(x => x.label),
+            datasets: [{ label: 'Importance', data: m.feature_importances.map(x => x.importance), backgroundColor: '#4f46e5', borderRadius: 6 }],
+          },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+        });
+      } catch (e) { showAlert(e.message); }
+    }
+
+    async function retrainModels() {
+      const btn = document.getElementById('retrain-btn');
+      btn.disabled = true;
+      try {
+        await apiFetch('/api/evaluation/retrain', { method: 'POST' });
+        await loadEvaluation();
+      } catch (e) { showAlert(e.message); }
+      finally { btn.disabled = false; }
+    }
+
+    // Boot
+    loadTicketPreset('keigo');
+    loadSamplePR();
+    checkHealth();
+    loadOverview();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
