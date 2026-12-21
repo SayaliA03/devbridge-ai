@@ -2,6 +2,9 @@
 
 **Cross-Lingual Engineering Intelligence & Spec-to-PR Consistency Platform for Japan ↔ Global IT Teams**
 
+🌐 **Live Website:** [https://devbridge-ai.onrender.com/](https://devbridge-ai.onrender.com/) · **API Docs:** [https://devbridge-ai.onrender.com/docs](https://devbridge-ai.onrender.com/docs)
+
+![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-10b981?style=flat-square&logo=render&logoColor=white)
 ![CI Status](https://img.shields.io/badge/CI-GitHub%20Actions-2563eb?style=flat-square&logo=githubactions&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-Next.js%2014%20%7C%20TypeScript-0f172a?style=flat-square&logo=nextdotjs)
 ![Backend](https://img.shields.io/badge/Backend-FastAPI%20%7C%20Python%203.11-059669?style=flat-square&logo=fastapi)
